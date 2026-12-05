@@ -20,7 +20,9 @@ jobs:
           gradle-version: '8.7'
 
       - name: Unzip project
-        run: unzip -o "*.zip"
+        run: |
+          unzip -o "*.zip"
+          sed -i 's/комп\x27ютера/комп\\\x27ютера/g' LPGFlowOverlay/app/src/main/res/values/strings.xml
 
       - name: Build Debug APK
         working-directory: LPGFlowOverlay
